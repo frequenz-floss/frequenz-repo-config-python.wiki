@@ -4,7 +4,11 @@ There is quite a bit of configuration that needs to be done when creating a new 
 
 ## Issues
 
-* Review the list of labels and add `part:xxx` labels that make sense to the project
+* Review the list of labels and add `part:xxx` labels that make sense to the project. Make sure you update the following files with these labels:
+
+  * `.github/ISSUE_TEMPLATE/bug.yml`
+  * `.github/labeler.yml`
+  * `.github/keylabeler.yml`
 
 ## Discussions
 

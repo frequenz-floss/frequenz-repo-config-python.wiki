@@ -114,6 +114,8 @@ Import the following rulesets:
 * [Protect released tags](https://github.com/frequenz-floss/frequenz-repo-config-python/files/13204841/Protect.released.tags.json)
 * [Protect version branches](https://github.com/frequenz-floss/frequenz-repo-config-python/files/13204842/Protect.version.branches.json)
 
+**NOTE:** You might need to adapt the status checks to check for.
+
 ### Code security and analysis
 
 * Enable *Dependabot version updates* if relevant

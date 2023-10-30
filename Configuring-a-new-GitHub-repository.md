@@ -65,24 +65,26 @@ This depends on the repo, but in general we want this:
 
 ### Branches
 
-After importing code to the repository, add *Branch protection rules* for `*` with the following options (as always this is a guideline, defaults that should be used unless there is a reason to diverge):
+After importing code to the repository, add the following *Branch protection rules* (as always this is a guideline, defaults that should be used unless there is a reason to diverge):
 
 #### Protect matching branches
 
 1. Add a rule for the **main branch** without wildcards so merge queues can be enabled (for example `main` or `v0.x.x`):
 
-   - [x] Require a pull request before merging
-     - [x] Require approvals: 1
-     - [x] Dismiss stale pull request approvals when new commits are pushed
-     - [x] Require review from Code Owners
+   **NOTE:** This is only to enable the merge queue, all the real protection rules will be added afterwards via *Rulesets*. This is why all other protections are disabled here.
+
+   - [ ] Require a pull request before merging
+     - [ ] Require approvals: 1
+     - [ ] Dismiss stale pull request approvals when new commits are pushed
+     - [ ] Require review from Code Owners
      - [ ] Restrict who can dismiss pull request reviews
      - [ ] Allow specified actors to bypass required pull requests
-     - [x] Require approval of the most recent reviewable push
-   - [x] Require status checks to pass before merging
+     - [ ] Require approval of the most recent reviewable push
+   - [ ] Require status checks to pass before merging
      - [ ] Require branches to be up to date before merging
      - **(add all the tests that should pass)**
    - [ ] Require conversation resolution before merging
-   - [x] Require signed commits
+   - [ ] Require signed commits
    - [ ] Require linear history
    - [x] Require merge queue:
      * Maximum pull requests to build: **5**
@@ -98,42 +100,19 @@ After importing code to the repository, add *Branch protection rules* for `*` wi
      - [ ] Allow force pushes
      - [ ] Allow deletions
 
-2. Add a rule for the `gh-pages` branch with all checks disabled (all checkboxes unticked).  Pushes to this branch are done automatically.
+### Rules
 
-3. Add a rule for the `v*.x` wildcard:
+#### Rulesets
 
-   - [x] Require a pull request before merging
-     - [x] Require approvals: 1
-     - [x] Dismiss stale pull request approvals when new commits are pushed
-     - [x] Require review from Code Owners
-     - [ ] Restrict who can dismiss pull request reviews
-     - [ ] Allow specified actors to bypass required pull requests
-     - [x] Require approval of the most recent reviewable push
-   - [x] Require status checks to pass before merging
-     - [x] Require branches to be up to date before merging
-     - **(you can keep the list of required checks empty here for now, as old versions might have different checks)**
-   - [ ] Require conversation resolution before merging
-   - [x] Require signed commits
-   - [ ] Require linear history
-   - [ ] Require merge queue:
-   - [ ] Require deployments to succeed before merging
-   - [ ] Lock branch
-   - [ ] Do not allow bypassing the above settings
-   - [ ] Restrict who can push to matching branches (this might be disabled while pushing the initial changes)
-   - Rules applied to everyone including administrators
-     - [ ] Allow force pushes
-     - [ ] Allow deletions
+Import the following rulesets:
 
-4. Add a rule for the `*` wildcard to forbid creating or deleting branches accidentally (branches should be created only when new major versions are created).
+* [Disable creation of non-release tags](https://github.com/frequenz-floss/frequenz-repo-config-python/files/13204838/Disable.creation.of.non-release.tags.json)
+* [Disable creation of other branches](https://github.com/frequenz-floss/frequenz-repo-config-python/files/13204839/Disable.creation.of.other.branches.json)
+* [Disallow removal and force-pushes of gh-pages](https://github.com/frequenz-floss/frequenz-repo-config-python/files/13204840/Disallow.removal.and.force-pushes.of.gh-pages.json)
+* [Protect released tags](https://github.com/frequenz-floss/frequenz-repo-config-python/files/13204841/Protect.released.tags.json)
+* [Protect version branches](https://github.com/frequenz-floss/frequenz-repo-config-python/files/13204842/Protect.version.branches.json)
 
-   All restrictions should be disabled (checkboxes unticked) except for:
-
-   - [x] Restrict who can push to matching branches (this might be disabled while pushing the initial changes)
-     - [x] Restrict pushes that create matching branches
-
-### Tags
-
-* Add a *Protected tags* rule for `*`
+![Importing rulesets](https://github.com/frequenz-floss/frequenz-repo-config-python/assets/1031485/eb0ec2be-a28a-440f-a6ce-fb9d8d42a6cd)
 
 ### Code security and analysis
 

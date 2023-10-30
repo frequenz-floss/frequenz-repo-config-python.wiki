@@ -104,6 +104,8 @@ After importing code to the repository, add the following *Branch protection rul
 
 #### Rulesets
 
+![Importing rulesets](https://github.com/frequenz-floss/frequenz-repo-config-python/assets/1031485/eb0ec2be-a28a-440f-a6ce-fb9d8d42a6cd)
+
 Import the following rulesets:
 
 * [Disable creation of non-release tags](https://github.com/frequenz-floss/frequenz-repo-config-python/files/13204838/Disable.creation.of.non-release.tags.json)
@@ -111,8 +113,6 @@ Import the following rulesets:
 * [Disallow removal and force-pushes of gh-pages](https://github.com/frequenz-floss/frequenz-repo-config-python/files/13204840/Disallow.removal.and.force-pushes.of.gh-pages.json)
 * [Protect released tags](https://github.com/frequenz-floss/frequenz-repo-config-python/files/13204841/Protect.released.tags.json)
 * [Protect version branches](https://github.com/frequenz-floss/frequenz-repo-config-python/files/13204842/Protect.version.branches.json)
-
-![Importing rulesets](https://github.com/frequenz-floss/frequenz-repo-config-python/assets/1031485/eb0ec2be-a28a-440f-a6ce-fb9d8d42a6cd)
 
 ### Code security and analysis
 
